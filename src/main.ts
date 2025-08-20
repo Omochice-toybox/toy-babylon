@@ -1,9 +1,11 @@
 import {
+  Color3,
   Engine,
   FreeCamera,
   HemisphericLight,
   MeshBuilder,
   Scene,
+  StandardMaterial,
   Vector3,
 } from "babylonjs";
 
@@ -34,7 +36,7 @@ const createScene = () => {
   // Move the sphere upward 1/2 its height
   sphere.position.y = 1;
   // Built-in 'ground' shape.
-  const _ground = MeshBuilder.CreateGround(
+  const ground = MeshBuilder.CreateGround(
     "ground",
     {
       width: 6,
@@ -42,6 +44,10 @@ const createScene = () => {
     },
     scene,
   );
+  const groundMaterial = new StandardMaterial("Ground Material", scene);
+  groundMaterial.diffuseColor = Color3.Yellow();
+  ground.material = groundMaterial;
+  sphere.material = groundMaterial;
   return scene;
 };
 const scene = createScene(); //Call the createScene function
